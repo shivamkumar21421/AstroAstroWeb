@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Note: overflow-x: clip prevents horizontal scroll without breaking position: sticky */
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fffaf2;
+  color: #33251e;
+  width: 100%;
+  overflow-x: clip;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+html.no-scroll,
+body.no-scroll {
+  overflow: hidden;
+}
+
+
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Keep anchor targets cleanly visible below the sticky navbar */
+section[id],
+footer[id] {
+  scroll-margin-top: 160px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Consistent subtle keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c17a24;
+  outline-offset: 2px;
+}

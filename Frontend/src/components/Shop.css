@@ -1,0 +1,258 @@
+:root {
+  /* navbar + category nav ki total height */
+  --shop-nav-h: 130px;
+}
+
+.shop-page {
+  background-color: #f8f1e5;
+  overflow-x: clip;
+}
+
+/* Store header — page ke saath upar chala jata hai */
+
+.shop-header {
+  background: linear-gradient(180deg, #fffaf2 0%, #f8f1e5 100%);
+  border-bottom: 1px solid #eadfcf;
+  padding: 18px clamp(16px, 2.5vw, 32px) 16px;
+}
+
+.shop-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.shop-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.shop-header-copy {
+  min-width: 0;
+}
+
+.shop-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #421e20;
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  margin-bottom: 4px;
+}
+
+.shop-header h1 span {
+  color: #c17a24;
+}
+
+.shop-header p {
+  max-width: 620px;
+  color: #6b5b50;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shop-header-stats {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shop-total-pill {
+  background-color: #fffaf2;
+  border: 1px solid #dfc9ab;
+  color: #5c493e;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.shop-total-pill strong {
+  color: #6f1d24;
+  font-size: 12px;
+}
+
+.shop-total-pill.muted {
+  background-color: #f4ebdd;
+  border-color: #e4d5be;
+}
+
+.shop-total-pill.muted strong {
+  color: #9e6c1c;
+}
+
+/* Sticky shop area: navbar ke neeche fix, poori screen cover karta hai.
+   Page yahan tak scroll hota hai, uske baad sirf cards scroll hote hain. */
+
+.shop-layout {
+  /* max-width: calc(1380px + 2 * clamp(16px, 2.5vw, 32px)); */
+  margin: 0 auto;
+  padding: 20px clamp(16px, 2.5vw, 32px) 22px;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  position: sticky;
+  top: var(--shop-nav-h);
+  height: calc(120vh - var(--shop-nav-h));
+  overflow: hidden;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  :root {
+    --shop-nav-h: 160px;
+  }
+
+  .shop-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px clamp(12px, 3vw, 24px) 16px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(34, 18, 16, 0.48);
+    z-index: 240;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-header {
+    padding: 14px 14px 13px;
+  }
+}
+
+
+.shop-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  animation: slideDownFade 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-header__subtitle {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: #b07d2a;
+}
+
+.section-header__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #421e20;
+}
+
+/* .section-header__divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+} */
+
+/* .divider-line {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c8922a);
+} */
+
+.divider-line:last-child {
+  background: linear-gradient(90deg, #c8922a, transparent);
+}
+
+/* .divider-star {
+  color: #c8922a;
+  font-size: 12px;
+  line-height: 1;
+} */
+
+
+
+
+
+
+
+
+.shop-header-inner {
+  display: block;
+}
+
+.shop-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  animation: slideDownFade 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-header__subtitle {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: #b07d2a;
+}
+
+.section-header__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #421e20;
+}

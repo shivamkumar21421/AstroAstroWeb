@@ -1,0 +1,335 @@
+/* Hero Section */
+
+.hero {
+  position: relative;
+  min-height: 100px;
+  max-height: 300px;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  padding-bottom: 180px;
+  padding-left: 70px;
+  padding-right: 70px;
+  overflow: hidden;
+  background-color: #fdf8f0;
+  background-image: var(--hero-desktop);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.hero-content {
+  max-width: 730px;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes heroCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Tagline with typewriter */
+
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a5a12;
+  background-color: rgba(200, 146, 42, 0.14);
+  border: 1px solid rgba(200, 146, 42, 0.45);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  animation: heroFadeUp 0.6s ease both;
+}
+
+.hero-tagline-text {
+  display: inline-block;
+  min-width: 12ch;
+}
+
+.hero-tagline-text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  animation: heroCaret 0.9s steps(1) infinite;
+}
+
+/* Headline */
+
+.hero-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+  color: #6f1d24;
+  margin-top: 25px;
+  margin-bottom: 20px;
+  animation: heroFadeUp 0.6s ease 0.12s both;
+}
+
+/* Description */
+
+.hero-description {
+  color: #6b5535;
+  font-size: 15.5px;
+  line-height: 1.65;
+  max-width: 470px;
+  margin-bottom: 44px;
+  animation: heroFadeUp 0.6s ease 0.24s both;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: heroFadeUp 0.6s ease 0.36s both;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background-color: #c17a24;
+  color: #fffaf2;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #d4923e;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(111, 29, 36, 0.18);
+  transition: background-color 0.25s ease, transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-btn:hover {
+  background-color: #a9691c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(111, 29, 36, 0.24);
+}
+
+.hero-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.hero-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1px solid #9b1c1c;
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #9b1c1c;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-link:hover {
+  background-color: #9b1c1c;
+  border-color: #9b1c1c;
+  color: #fffaf2;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 380px;
+    padding: 48px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-description {
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+}
+
+/* Mobile — text upar cream panel par, photo neeche */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 470px;
+    padding: 34px 22px 0;
+    align-items: flex-start;
+    background-image: var(--hero-mobile);
+    background-position: center bottom;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      180deg,
+      #fdf8f0 0%,
+      #fdf8f0 48%,
+      rgba(253, 248, 240, 0.6) 70%,
+      rgba(253, 248, 240, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-tagline {
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+  }
+
+  .hero-btn,
+  .hero-link {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 500px;
+    padding: 26px 16px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 26px;
+  }
+
+  .hero-description {
+    font-size: 13.5px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn,
+  .hero-link {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Animation kam karne wale users ke liye */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tagline,
+  .hero-content h1,
+  .hero-description,
+  .hero-buttons {
+    animation: none;
+  }
+
+  .hero-tagline-text::after {
+    animation: none;
+  }
+}
+.hero-tagline {
+  animation: heroFadeUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-content h1 {
+  animation: heroFadeUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-content h1::after {
+  content: "";
+  display: block;
+  width: 130px;
+  height:3px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, #c8922a, rgba(200, 146, 42, 0));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: heroLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+@keyframes heroLine {
+  to {
+    transform: scaleX(3);
+  }
+}
+
+
+.hero-description {
+  animation: heroFadeUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-buttons {
+  animation: heroFadeUp 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.hero-content h1 {
+  color: #6f1d24;
+}
+
+.hero-content h1 span {
+  color: rgb(165, 50, 49);
+}
+
+/* .hero-content h1 span .IamGems{
+  color: rgb(165, 50, 49);
+} */

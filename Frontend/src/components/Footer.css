@@ -1,0 +1,234 @@
+.footer-section {
+  background-color: #fdf8f0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-top: 1px solid #e6d8bd;
+  color: #3d2e14;
+  padding-top: 76px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.footer-grid {
+  margin: 0 auto;
+  display: grid;
+
+  max-width: 1440px;
+  padding: 0 4% 56px;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 64px;
+}
+
+.footer-logo img {
+  width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.footer-brand-name {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #9b1c1c;
+}
+
+.footer-brand-sub {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 3.4px;
+  color: #9b1c1c;
+  margin-top: 5px;
+}
+
+.footer-tagline {
+  font-size: 14.5px;
+  color: #9b1c1c;
+  margin-bottom: 12px;
+}
+
+.footer-about {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #6b5535;
+  max-width: 330px;
+  margin-bottom: 20px;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid #d8b877;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #9b1c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Columns */
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-col h4 {
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: #9b1c1c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(200, 146, 42, 0.45);
+}
+
+.footer-col a {
+  color: #3d2e14;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: #9b1c1c;
+  transform: translateX(3px);
+}
+
+/* Bottom bar */
+
+.footer-bottom {
+  background-color: #9b1c1c;
+  padding: 18px 6%;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 12.5px;
+  color: #f6e7d4;
+  letter-spacing: 0.3px;
+}
+
+/* Responsive */
+
+/* Tablet — brand upar center me, neeche 3 columns */
+
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 28px;
+    padding: 0 5% 40px;
+    height: auto;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-tagline,
+  .footer-about {
+    text-align: center;
+  }
+
+  .footer-about {
+    max-width: 520px;
+  }
+
+  .footer-badges {
+    justify-content: center;
+  }
+}
+
+/* Mobile — sab ek ke neeche ek */
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 20px;
+    padding: 0 50px 32px;
+    height: auto;
+    /* padding-left: 20px; */
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  /* Shop — left column, poori height */
+  .footer-col:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    padding-right: 10px;
+  }
+
+  /* Guidance — right column, upar */
+  .footer-col:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 18px;
+  }
+
+  /* Company — right column, Guidance ke neeche */
+  .footer-col:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+
+
+
+
+
+
+.footer-col {
+  gap: 13px;
+}
+
+.footer-col h4 {
+  font-size: 13.5px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  font-size: 15px;
+}
+
+.footer-about {
+  font-size: 14.5px;
+  max-width: 380px;
+  margin-bottom: 24px;
+}
+
+.footer-badges span {
+  padding: 10px 16px;
+  font-size: 12.5px;
+}
