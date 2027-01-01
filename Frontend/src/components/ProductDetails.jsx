@@ -8,7 +8,6 @@ import {
   Star,
   ArrowLeft,
 } from "lucide-react";
-import { products } from "../data/products";
 import "./ProductDetails.css";
 
 const BUY_NOW_URL = "https://www.astrosanatanilifestyle.com/login";
@@ -30,7 +29,7 @@ function formatINR(amount) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
-function ProductDetails({ wishlistIds, onToggleWishlist }) {
+function ProductDetails({ products = [], wishlistIds, onToggleWishlist }) {
   const { id } = useParams();
   const navigate = useNavigate();
 

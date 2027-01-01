@@ -1,5 +1,6 @@
 import { Heart, Star } from "lucide-react";
 import "./ProductCard.css";
+import { resolveImageUrl } from "../api/productApi";
 
 const BUY_NOW_URL = "https://www.astrosanatanilifestyle.com/login";
 
@@ -30,7 +31,7 @@ function ProductCard({
       className={`shop-product-card ${isOutOfStock ? "is-out-of-stock" : ""}`}
     >
       <div className="shop-product-image">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img src={resolveImageUrl(product.image)} alt={product.name} loading="lazy" />
 
         {discountPercent ? (
           <span className="shop-discount-badge">{discountPercent}% OFF</span>

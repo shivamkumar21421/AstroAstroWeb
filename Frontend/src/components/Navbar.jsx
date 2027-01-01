@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
-import { ShoppingBag, Heart, Search, X, Menu } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { ShoppingBag, Heart, Search, X, Menu, ShieldUser } from "lucide-react";
 import "./Navbar.css";
 import logo from "../assets/AstroSanataniOfficialLogo.png";
 import { useNavigate, useLocation } from "react-router-dom";
 import { lockScroll, unlockScroll } from "../utils/scrollLock";
+import { fetchCategories } from "../api/productApi";
 
 import { createPortal } from "react-dom";
 
@@ -42,19 +43,47 @@ function Navbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navCategories, setNavCategories] = useState(CATEGORIES);
 
   const navigate = useNavigate();
   const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/admin");
+
+  const loadCategories = useCallback(async () => {
+  try {
+    const data = await fetchCategories();
+    if (Array.isArray(data) && data.length > 0) {
+      setNavCategories(
+        [...data].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
+      );
+    }
+  } catch {
+    // API fail 
+    setNavCategories(CATEGORIES);
+  }
+}, []);
+
+useEffect(() => {
+  loadCategories();
+  window.addEventListener("categories-updated", loadCategories);
+  return () => window.removeEventListener("categories-updated", loadCategories);
+}, [loadCategories]);
+
 
   // scroll par navbar chhupe / wapas aaye
   useEffect(() => {
     let lastY = window.scrollY;
+    const isAdminRoute = location.pathname.startsWith("/admin");
 
     function handleScroll() {
       const y = window.scrollY;
       setIsScrolled(y > 12);
 
-      if (menuOpen) return;
+      if (menuOpen || isAdminRoute) {
+        setIsHidden(false);
+        lastY = y;
+        return;
+      }
 
       if (y > lastY && y > 120) setIsHidden(true);
       else if (y < lastY) setIsHidden(false);
@@ -64,7 +93,7 @@ function Navbar({
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [menuOpen]);
+  }, [menuOpen, location.pathname]);
 
   // menu khula ho to page scroll band
   useEffect(() => {
@@ -206,28 +235,32 @@ function Navbar({
   }
 
   function renderCategories(linkClass) {
-    return CATEGORIES.map((item) => {
-      const isActive =
-        selectedCategory === item.category && selectedType === item.type;
+  const activeIndex = navCategories.findIndex(
+    (item) => selectedCategory === item.category && selectedType === item.type,
+  );
 
-      return (
-        <button
-          key={`${item.category}-${item.type}`}
-          type="button"
-          className={`${linkClass} ${isActive ? "active" : ""}`}
-          onClick={() => selectCategory(item.category, item.type)}
-          aria-pressed={isActive}>
-          <span>{item.label}</span>
-        </button>
-      );
-    });
-  }
+  return navCategories.map((item, index) => {
+    const isActive = index === activeIndex;
+
+    return (
+      <button
+        key={item._id || `${item.label}-${item.category}-${item.type}`}
+        type="button"
+        className={`${linkClass} ${isActive ? "active" : ""}`}
+        onClick={() => selectCategory(item.category, item.type)}
+        aria-pressed={isActive}>
+        <span>{item.label}</span>
+      </button>
+    );
+  });
+}
+
 
   return (
     <header
       className={`navbar-wrapper ${isScrolled ? "scrolled" : ""} ${
         isHidden ? "hidden" : ""
-      }`}>
+      } ${isAdminRoute ? "admin-route" : ""}`}>
       <nav className="navbar" aria-label="Main navigation">
         <a
           href="/"
@@ -249,9 +282,18 @@ function Navbar({
           </div>
         </a>
 
-        {renderSearch("nav-search-desktop")}
+        {!isAdminRoute && renderSearch("nav-search-desktop")}
 
         <div className="nav-icons">
+          <button
+            type="button"
+            className="nav-icon-btn"
+            onClick={() => navigate("/admin")}
+            aria-label="Open admin dashboard"
+            title="Admin">
+            <ShieldUser size={21} strokeWidth={1.7} />
+          </button>
+
           <button
             type="button"
             className="nav-icon-btn"
@@ -288,9 +330,9 @@ function Navbar({
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-      </nav>
+            </nav>
 
-      {renderSearch("nav-search-mobile")}
+      {!isAdminRoute && renderSearch("nav-search-mobile")}
 
       {/* Desktop category nav */}
       <nav className="category-nav" aria-label="Shop categories">

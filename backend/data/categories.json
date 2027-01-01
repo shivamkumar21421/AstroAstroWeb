@@ -1,0 +1,9 @@
+[
+  { "label": "RUDRAKSHA", "category": "Rudraksha", "type": "", "order": 0 },
+  { "label": "GEMS", "category": "Gems", "type": "", "order": 1 },
+  { "label": "PENDANT", "category": "Rudraksha", "type": "Pendant", "order": 2 },
+  { "label": "SINGLE BEADS", "category": "Rudraksha", "type": "Single Beads", "order": 3 },
+  { "label": "MALA", "category": "Rudraksha", "type": "Mala", "order": 4 },
+  { "label": "BRACELET", "category": "Gems", "type": "Bracelet", "order": 5 },
+  { "label": "RING", "category": "Gems", "type": "Ring", "order": 6 }
+]

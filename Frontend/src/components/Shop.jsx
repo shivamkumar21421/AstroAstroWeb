@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { categories, products } from "../data/products";
+import { categories } from "../data/products";
 import {
   rudrakshaTypes,
   getRudrakshaType,
@@ -71,6 +71,7 @@ function toggleArrayValue(list, value) {
 }
 
 function Shop({
+  products = [],
   initialCategory,
   selectedCategory: controlledCategory,
   onCategoryChange: setControlledCategory,
@@ -94,6 +95,16 @@ function Shop({
   const [selectedTaxTypes, setSelectedTaxTypes] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const skipTypeSyncRef = useRef(false);
+
+  // Sync navbar selectedType -> sidebar Sub Category checkboxes
+  useEffect(() => {
+    if (skipTypeSyncRef.current) {
+      skipTypeSyncRef.current = false;
+      return;
+    }
+    setSelectedSubCategories(selectedType ? [selectedType] : []);
+  }, [selectedType]);
 
   useEffect(() => {
     function handleKeyDown(e) {
@@ -128,6 +139,21 @@ function Shop({
   function handleSelectMukhi(mukhiKey) {
     setControlledCategory("Rudraksha");
     setSelectedMukhi(mukhiKey);
+  }
+
+  function handleToggleSubCategory(val) {
+    if (selectedType) {
+      skipTypeSyncRef.current = true;
+      onTypeChange("");
+    }
+    setSelectedSubCategories((prev) => toggleArrayValue(prev, val));
+  }
+
+  function handleRemoveSubCategory(val) {
+    if (selectedType === val) {
+      onTypeChange("");
+    }
+    setSelectedSubCategories((prev) => prev.filter((v) => v !== val));
   }
 
   function handleClearAll() {
@@ -170,7 +196,7 @@ function Shop({
   const categoryScopeProducts = useMemo(() => {
     if (selectedCategory === "All Products") return products;
     return products.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+  }, [products, selectedCategory]);
 
   // Scope 2: Mukhi (Rudraksha only)
   const scopedProducts = useMemo(() => {
@@ -182,13 +208,8 @@ function Shop({
     return categoryScopeProducts;
   }, [categoryScopeProducts, selectedCategory, selectedMukhi]);
 
-  // Scope 3: nav sub-category (Pendant, Mala, Ring...)
-  const typeScopeProducts = useMemo(() => {
-    if (!selectedType) return scopedProducts;
-    return scopedProducts.filter(
-      (item) => getProductAttributes(item).subCategory === selectedType,
-    );
-  }, [scopedProducts, selectedType]);
+  // Scope 3: sub-category filtering is handled once in filteredProducts via selectedSubCategories
+  const typeScopeProducts = scopedProducts;
 
   // Sidebar facets — hamesha poori category se bante hain
   const filterFacets = useMemo(() => {
@@ -309,7 +330,7 @@ function Shop({
 
   // Removable active filter chips
   const activeChips = [];
-  if (selectedType) {
+  if (selectedType && !selectedSubCategories.includes(selectedType)) {
     activeChips.push({
       id: "type",
       label: selectedType,
@@ -340,14 +361,13 @@ function Shop({
       onRemove: () => setPriceRange("all"),
     });
   }
-  selectedSubCategories.forEach((val) => {
+  for (const val of selectedSubCategories) {
     activeChips.push({
       id: `sub-${val}`,
       label: val,
-      onRemove: () =>
-        setSelectedSubCategories((prev) => prev.filter((v) => v !== val)),
+      onRemove: () => handleRemoveSubCategory(val),
     });
-  });
+  }
   selectedGenders.forEach((val) => {
     activeChips.push({
       id: `gen-${val}`,
@@ -454,9 +474,7 @@ function Shop({
           onPriceRangeChange={setPriceRange}
           facets={filterFacets}
           selectedSubCategories={selectedSubCategories}
-          onToggleSubCategory={(val) =>
-            setSelectedSubCategories((prev) => toggleArrayValue(prev, val))
-          }
+          onToggleSubCategory={handleToggleSubCategory}
           selectedGenders={selectedGenders}
           onToggleGender={(val) =>
             setSelectedGenders((prev) => toggleArrayValue(prev, val))

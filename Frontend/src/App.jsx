@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
-import { products } from "./data/products";
+import { products as staticProducts } from "./data/products";
+import { fetchProducts } from "./api/productApi";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -9,12 +10,15 @@ import Shop from "./components/Shop";
 import ProductDetails from "./components/ProductDetails";
 import CartDrawer from "./components/CartDrawer";
 import WishlistDrawer from "./components/WishlistDrawer";
+import AdminPage from "./components/admin/AdminPage";
 
 import { lockScroll, unlockScroll } from "./utils/scrollLock";
+import { useLocation } from "react-router-dom";
 
 function App() {
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const [products, setProducts] = useState(staticProducts);
   const [currentPage, setCurrentPage] = useState("home");
   const [shopInitialCategory, setShopInitialCategory] =
     useState("All Products");
@@ -27,12 +31,28 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
 
-  
-useEffect(() => {
-  if (!isCartOpen && !isWishlistOpen) return;
-  lockScroll();
-  return () => unlockScroll();
-}, [isCartOpen, isWishlistOpen]);
+  const isAdminRoute = location.pathname.startsWith("/admin");
+  useEffect(() => {
+    let active = true;
+    fetchProducts()
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setProducts(data);
+        }
+      })
+      .catch(() => {
+        // Keep static fallback data if the API is unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isCartOpen && !isWishlistOpen) return;
+    lockScroll();
+    return () => unlockScroll();
+  }, [isCartOpen, isWishlistOpen]);
 
 
   // Navbar / Footer se navigate — home par le jata hai aur section par scroll karta hai
@@ -152,7 +172,7 @@ useEffect(() => {
 
 
   return (
-    <>
+    <>{!isAdminRoute && ( 
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
@@ -173,6 +193,8 @@ useEffect(() => {
           setIsWishlistOpen(true);
         }}
       />
+     )}
+      
 
       <Routes>
         <Route
@@ -183,6 +205,7 @@ useEffect(() => {
 
               <Shop
                 key={`${shopKey}-${selectedCategory}`}
+                products={products}
                 initialCategory={shopInitialCategory}
                 selectedType={selectedType}
                 onTypeChange={setSelectedType}
@@ -208,11 +231,14 @@ useEffect(() => {
           path="/productDetails/:id"
           element={
             <ProductDetails
+              products={products}
               wishlistIds={wishlistIds}
               onToggleWishlist={handleToggleWishlist}
             />
           }
         />
+
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
 
       <CartDrawer

@@ -6,6 +6,8 @@ import {
   ChevronDown,
   Sun,
   Orbit,
+  Columns3,
+  Columns4,
 } from "lucide-react";
 import ProductCard from "./ProductCard";
 import "./ShopProducts.css";
@@ -30,16 +32,10 @@ function ShopProducts({
 }) {
   const [expandedMukhiId, setExpandedMukhiId] = useState(null);
 
-  const [cardStyle, setCardStyle] = useState(
-    () => localStorage.getItem("shop_card_style") || "clean",
-  );
-  const [cardsPerRow, setCardsPerRow] = useState(
-    () => Number(localStorage.getItem("shop_cards_per_row")) || 4,
-  );
-
-  useEffect(() => {
-    localStorage.setItem("shop_card_style", cardStyle);
-  }, [cardStyle]);
+  const [cardsPerRow, setCardsPerRow] = useState(() => {
+    const saved = Number(localStorage.getItem("shop_cards_per_row"));
+    return [3, 4].includes(saved) ? saved : 3;
+  });
 
   useEffect(() => {
     localStorage.setItem("shop_cards_per_row", String(cardsPerRow));
@@ -59,7 +55,7 @@ function ShopProducts({
 
   return (
     <div className="shop-products-area">
-      {/* Toolbar: count -> card style -> cards per row -> search -> sort */}
+      {/* Toolbar: count -> grid -> search -> sort */}
       <div className="shop-toolbar">
         <div className="shop-toolbar-left">
           <button
@@ -81,31 +77,30 @@ function ShopProducts({
         </div>
 
         <div className="shop-toolbar-right">
-          <label className="shop-select-wrap">
-            <span>Card style</span>
-            <select
-              value={cardStyle}
-              onChange={(e) => setCardStyle(e.target.value)}
-              aria-label="Card style"
-            >
-              <option value="clean">Clean</option>
-              <option value="premium">Premium</option>
-              <option value="editorial">Editorial</option>
-            </select>
-          </label>
-
-          <label className="shop-select-wrap">
-            <span>Cards per row</span>
-            <select
-              value={cardsPerRow}
-              onChange={(e) => setCardsPerRow(Number(e.target.value))}
-              aria-label="Cards per row"
-            >
-              <option value={3}>3</option>
-              <option value={4}>4</option>
-              <option value={5}>5</option>
-            </select>
-          </label>
+          <div className="shop-grid-control" role="group" aria-label="Grid columns">
+            <span className="shop-grid-label">Grid</span>
+            <div className="shop-grid-buttons">
+              {[
+                { cols: 3, Icon: Columns3, label: "3 columns" },
+                { cols: 4, Icon: Columns4, label: "4 columns" },
+              ].map(({ cols, Icon, label }) => {
+                const isActive = cardsPerRow === cols;
+                return (
+                  <button
+                    key={cols}
+                    type="button"
+                    className={`shop-grid-btn ${isActive ? "active" : ""}`}
+                    onClick={() => setCardsPerRow(cols)}
+                    aria-label={label}
+                    aria-pressed={isActive}
+                    title={label}
+                  >
+                    <Icon size={15} strokeWidth={1.9} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <div className="shop-search-box">
             <Search size={14} className="shop-search-icon" aria-hidden="true" />
@@ -264,7 +259,7 @@ function ShopProducts({
       <div className="shop-products-content">
         {products.length > 0 ? (
           <div
-            className={`shop-products-grid style-${cardStyle}`}
+            className="shop-products-grid"
             style={{ "--cols": cardsPerRow }}
           >
             {products.map((product) => (
